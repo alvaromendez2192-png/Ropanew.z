@@ -1589,6 +1589,45 @@
   @keyframes bamboleo { 0%,100% { transform: rotate(0) scale(1) } 50% { transform: rotate(6deg) scale(1.06) } }
   @keyframes latido { 0%,100% { transform: scale(1) } 50% { transform: scale(1.07) } }
   @keyframes rebote { 0%,100% { transform: translateY(0) } 50% { transform: translateY(28px) } }
+  /* ===== Inauguración Navideña (10) ===== */
+  .ina10 { inset: 0; z-index: 44; pointer-events: none; }
+  .chip10 { left: 50%; top: 236px; transform: translateX(-50%); font: 700 24px 'Poppins'; letter-spacing: 6px; color: #FFE9B0; white-space: nowrap;
+    padding: 10px 26px; border: 2px solid rgba(255,214,120,.8); border-radius: 999px; background: rgba(20,8,8,.35); backdrop-filter: blur(4px); }
+  .tit10 { left: 0; right: 0; top: 300px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 104px; line-height: .98;
+    background: linear-gradient(180deg, #fff6d6 0%, #ffd56b 38%, #c08a26 62%, #ffe8a3 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,.55)); }
+  .tit10 small { display: block; font: 800 30px 'Poppins'; letter-spacing: 12px; -webkit-text-fill-color: #fff; margin-bottom: 10px; }
+  .cuenta10 { left: 50%; top: 600px; width: 210px; height: 210px; margin-left: -105px; border-radius: 50%; border: 5px solid #ffd56b;
+    display: grid; place-items: center; font: 400 140px 'Anton'; color: #fff; background: radial-gradient(circle, rgba(180,20,30,.55), rgba(60,0,0,.35));
+    box-shadow: 0 0 40px rgba(255,200,90,.6), inset 0 0 30px rgba(255,200,90,.35); }
+  .mitad10 { top: 905px; width: 560px; height: 112px;
+    background: linear-gradient(180deg, #7a0610 0%, #d61b2b 22%, #ff4b55 40%, #c3121f 60%, #8a0a14 100%);
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .mitad10::before, .mitad10::after { content: ''; position: absolute; left: 0; right: 0; height: 9px; background: linear-gradient(90deg, #b8862b, #ffe08a, #c99a36, #ffe08a, #b8862b); }
+  .mitad10::before { top: 8px; } .mitad10::after { bottom: 8px; }
+  .mitad10.i { left: -20px; transform-origin: 0 50%; } .mitad10.d { right: -20px; transform-origin: 100% 50%; }
+  .lazo10 { left: 50%; top: 961px; width: 360px; height: 300px; margin: -150px 0 0 -180px; }
+  .tijera10 { width: 300px; height: 300px; left: 0; top: 0; }
+  .flash10 { inset: 0; background: #fff; opacity: 0; }
+  .onda10 { left: 540px; top: 961px; width: 40px; height: 40px; margin: -20px; border-radius: 50%; border: 10px solid #ffd56b; opacity: 0; }
+  .fuegos10 { inset: 0; }
+  .neon10 { right: 46px; top: 196px; width: 300px; z-index: 45; transform-origin: 50% -60px; }
+  .neon10 .hilo { position: absolute; top: -60px; width: 3px; height: 62px; background: linear-gradient(#bbb, #555); }
+  .neon10 .caja { border-radius: 22px; padding: 14px 10px 12px; background: rgba(12,6,20,.82); border: 3px solid #2b1f3a; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+  .neon10 b { display: block; font: 400 64px 'Pacifico'; line-height: 1.1; color: #fff; text-shadow: 0 0 6px #fff, 0 0 14px #ff3d7f, 0 0 28px #ff3d7f, 0 0 48px #ff1f5a; }
+  .neon10 span { display: block; font: 700 17px 'Poppins'; letter-spacing: 3px; color: #ffe08a; text-shadow: 0 0 10px rgba(255,200,90,.8); }
+  .rot10 { left: 40px; top: 232px; display: flex; align-items: center; gap: 16px; padding: 12px 26px 12px 12px; border-radius: 22px; opacity: 0; z-index: 44;
+    background: rgba(15,10,10,.55); backdrop-filter: blur(8px); border: 2px solid rgba(255,214,120,.55); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .rot10 .n { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; font: 400 36px 'Anton'; color: #3a1200;
+    background: linear-gradient(135deg, #fff1c2, #ffd56b 45%, #c99a36); }
+  .rot10 .t { font: 800 32px 'Poppins'; line-height: 1.1; color: #fff; }
+  .rot10 .t small { display: block; font: 500 21px 'Poppins'; color: #ffe9b0; margin-top: 3px; }
+  .fin10 { left: 50%; top: 1548px; transform: translateX(-50%); white-space: nowrap; text-align: center; opacity: 0; z-index: 44;
+    padding: 16px 36px; border-radius: 24px; background: rgba(15,10,10,.6); backdrop-filter: blur(8px); border: 2px solid rgba(255,214,120,.7); }
+  .fin10 b { display: block; font: 400 52px 'Pacifico'; color: #ffd56b; line-height: 1.15; }
+  .fin10 span { font: 700 22px 'Poppins'; letter-spacing: 4px; color: #fff; }
+  @keyframes izq10 { from { opacity: 0; transform: translateX(-120px) } to { opacity: 1; transform: none } }
+  @keyframes sube10 { from { opacity: 0; transform: translate(-50%, 60px) } to { opacity: 1; transform: translate(-50%, 0) } }
 </style>
 </head>
 <body>
@@ -2749,6 +2788,123 @@
       w.style.transform = `translate(${x}px, ${y}px) rotate(${-6 + p * 4}deg) scale(${tr.esc || 1})`;
     });
   });
+
+  // ===== Inauguración Navideña Cerro Navia (10): corte de cinta, fuegos, neón ABIERTO =====
+  const cl10 = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const eo10 = p => 1 - Math.pow(1 - p, 3);
+  if (D.inaugura) {
+    const I = D.inaugura, C = I.corte;
+    const w = el('abs ina10', `
+      <div class="abs chip10">${I.chip}</div>
+      <div class="abs tit10"><small>${I.pre}</small>${I.titulo}</div>
+      <div class="abs cuenta10"><span>3</span></div>
+      <div class="abs mitad10 i"></div><div class="abs mitad10 d"></div>
+      <svg class="abs lazo10" viewBox="0 0 360 300"><defs>
+        <linearGradient id="roj10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a63"/><stop offset=".5" stop-color="#d4182a"/><stop offset="1" stop-color="#7d0611"/></linearGradient>
+        <linearGradient id="oro10" x1="0" x2="1"><stop offset="0" stop-color="#b8862b"/><stop offset=".5" stop-color="#ffe08a"/><stop offset="1" stop-color="#c99a36"/></linearGradient></defs>
+        <path d="M180 150 C 90 20, -10 50, 25 135 C 50 200, 130 175, 180 150Z" fill="url(#roj10)" stroke="#5e0410" stroke-width="4"/>
+        <path d="M180 150 C 270 20, 370 50, 335 135 C 310 200, 230 175, 180 150Z" fill="url(#roj10)" stroke="#5e0410" stroke-width="4"/>
+        <path d="M168 162 L 110 295 L 148 272 L 170 300 L 186 165Z M192 162 L 250 295 L 212 272 L 190 300 L 174 165Z" fill="url(#roj10)" stroke="#5e0410" stroke-width="3"/>
+        <circle cx="180" cy="152" r="46" fill="url(#oro10)" stroke="#8a5d14" stroke-width="4"/>
+        <text x="180" y="146" text-anchor="middle" font-family="Anton" font-size="22" fill="#3a1200">ROPA</text>
+        <text x="180" y="172" text-anchor="middle" font-family="Anton" font-size="22" fill="#3a1200">NEW.Z</text></svg>
+      <svg class="abs tijera10" viewBox="-150 -150 300 300">
+        <defs><linearGradient id="hoj10" x1="0" x2="1"><stop offset="0" stop-color="#9aa3ad"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#8b949e"/></linearGradient></defs>
+        <g class="hA"><path d="M0 0 L -140 -10 Q -150 -2 -140 4 L 0 8Z" fill="url(#hoj10)" stroke="#555" stroke-width="2"/>
+          <ellipse cx="62" cy="-26" rx="40" ry="26" fill="none" stroke="url(#oro10)" stroke-width="13"/><path d="M0 2 L 30 -14" stroke="url(#oro10)" stroke-width="13"/></g>
+        <g class="hB"><path d="M0 0 L -140 10 Q -150 2 -140 -4 L 0 -8Z" fill="url(#hoj10)" stroke="#555" stroke-width="2"/>
+          <ellipse cx="62" cy="26" rx="40" ry="26" fill="none" stroke="url(#oro10)" stroke-width="13"/><path d="M0 -2 L 30 14" stroke="url(#oro10)" stroke-width="13"/></g>
+        <circle r="9" fill="#ffe08a" stroke="#8a5d14" stroke-width="3"/></svg>
+      <div class="abs onda10"></div>
+      <canvas class="abs fuegos10" width="1080" height="1920"></canvas>
+      <div class="abs flash10"></div>`);
+    const q = c => w.querySelector(c);
+    const chip = q('.chip10'), tit = q('.tit10'), cta = q('.cuenta10'), num = cta.firstChild;
+    const mi = q('.mitad10.i'), md = q('.mitad10.d'), lazo = q('.lazo10'), tij = q('.tijera10');
+    const hA = q('.hA'), hB = q('.hB'), fl = q('.flash10'), onda = q('.onda10'), cv = q('.fuegos10'), ctx = cv.getContext('2d');
+    // ráfagas: [t, x, y, color, n]
+    const raf = I.fuegos || [[C + .08, 540, 560, '#ffd56b', 70], [C + .45, 240, 420, '#ff4d6d', 56], [C + .7, 840, 470, '#7fe3ff', 56],
+      [C + 1.05, 380, 640, '#ffffff', 50], [C + 1.3, 760, 360, '#ffd56b', 60], [C + 1.75, 180, 700, '#ff7ad9', 46], [C + 2.0, 900, 680, '#9dff8a', 46]];
+    const rnd = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    ruletas.push(t => {
+      // título y chip
+      const vin = eo10(cl10((t - .15) / .6)), vout = 1 - cl10((t - C - 1.4) / .5);
+      chip.style.opacity = vin * vout; tit.style.opacity = vin * vout;
+      tit.style.transform = `scale(${0.85 + 0.15 * vin + 0.04 * Math.sin(t * 3) * (t < C ? 1 : 0)})`;
+      // cuenta regresiva 3-2-1
+      const k = Math.floor((t - (C - 1.85)) / .6);
+      if (t < C - 1.85 || t >= C - .05) cta.style.opacity = 0;
+      else { const f = ((t - (C - 1.85)) % .6) / .6; num.textContent = 3 - k; cta.style.opacity = 1 - cl10((f - .75) / .25);
+        cta.style.transform = `scale(${1.35 - .35 * eo10(cl10(f / .3))})`; }
+      // cinta: ondula antes del corte, cae después
+      const d = t - C;
+      if (d < 0) { const y = Math.sin(t * 2.4) * 6; mi.style.transform = md.style.transform = `translateY(${y}px)`; lazo.style.transform = `translateY(${y}px) rotate(${Math.sin(t * 2.4 + 1) * 2}deg)`;
+        mi.style.opacity = md.style.opacity = lazo.style.opacity = cl10(t / .3); }
+      else { const g = cl10(d / .9), a = 82 * (1 - Math.pow(1 - g, 2)) + Math.sin(d * 9) * 6 * (1 - g);
+        mi.style.transform = `rotate(${a}deg)`; md.style.transform = `rotate(${-a}deg)`;
+        mi.style.opacity = md.style.opacity = 1 - cl10((d - .8) / .4);
+        lazo.style.transform = `translate(${d * 40}px, ${d * 220 + 900 * d * d}px) rotate(${d * 160}deg)`; lazo.style.opacity = 1 - cl10((d - .5) / .3); }
+      // tijeras: entran, abren/cierran y cortan en C
+      const te = cl10((t - (C - 1.2)) / .8), sale = cl10((d - .15) / .5);
+      const x = 1300 - (1300 - 680) * eo10(te) + 700 * sale * sale, y = 961 - 520 * sale * sale;
+      const ab = t < C ? 26 * Math.abs(Math.sin(cl10((t - (C - .8)) / .8) * Math.PI * 1.5 + Math.PI / 2)) * (t < C - .8 ? 1 : 1) : 0;
+      tij.style.opacity = te > 0 && sale < 1 ? 1 : 0;
+      tij.style.transform = `translate(${x - 150}px, ${y - 150}px) rotate(${-8 + 30 * sale}deg) scale(1.45)`;
+      hA.setAttribute('transform', `rotate(${-ab / 2})`); hB.setAttribute('transform', `rotate(${ab / 2})`);
+      // destello y onda
+      fl.style.opacity = d >= 0 ? .85 * (1 - cl10(d / .4)) : 0;
+      const od = cl10(d / .9); onda.style.opacity = d >= 0 ? 1 - od : 0; onda.style.transform = `scale(${1 + od * 30})`; onda.style.borderWidth = (10 - 8 * od) + 'px';
+      // fuegos artificiales
+      ctx.clearRect(0, 0, 1080, 1920); ctx.globalCompositeOperation = 'lighter';
+      raf.forEach(([t0, cx, cy, col, n], b) => {
+        const e = t - t0; if (e < -.35 || e > 1.6) return;
+        if (e < 0) { // cohete subiendo
+          const p = 1 + e / .35; ctx.fillStyle = '#fff6d0'; ctx.beginPath(); ctx.arc(cx, cy + (1 - p) * 500, 5, 0, 7); ctx.fill(); return; }
+        const al = 1 - cl10(e / 1.6);
+        for (let i = 0; i < n; i++) {
+          const an = (i / n) * Math.PI * 2 + rnd(b * 99 + i) * .2, v = 260 + rnd(b * 7 + i * 3) * 120;
+          const r = v * (1 - Math.exp(-3 * e)) / 3 * 2.2, px = cx + Math.cos(an) * r, py = cy + Math.sin(an) * r + 90 * e * e;
+          const tw = .6 + .4 * Math.sin(t * 40 + i);
+          const r2 = r * .72, qx = cx + Math.cos(an) * r2, qy = cy + Math.sin(an) * r2 + 90 * e * e * .8;
+          ctx.globalAlpha = al * .8; ctx.strokeStyle = col; ctx.lineWidth = 5 * (1 - e / 2); ctx.lineCap = 'round'; ctx.shadowColor = col; ctx.shadowBlur = 22;
+          ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(px, py); ctx.stroke();
+          ctx.globalAlpha = al * tw; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px, py, 7 * (1 - e / 2.2), 0, 7); ctx.fill();
+          ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, 10 * (1 - e / 2.2), 0, 7); ctx.globalAlpha = al * tw * .5; ctx.fill();
+        }
+      });
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    });
+    // confeti dorado y rojo al cortar
+    for (let i = 0; i < 46; i++) {
+      const c = el('abs confO', '', w), x = (i * 97) % 1080, r = ((i * 53) % 7) - 3;
+      Object.assign(c.style, { left: x + 'px', top: (-60 - (i * 41) % 300) + 'px', background: ['#F2D27A', '#e3182b', '#fff', '#c9a24a', '#2f9e55'][i % 5], borderRadius: i % 3 ? '3px' : '50%' });
+      c.style.setProperty('--dx', (r * 40) + 'px'); c.style.setProperty('--rr', (r * 220) + 'deg');
+      anim(c, `caerConf ${(2.0 + (i % 5) * 0.3).toFixed(2)}s cubic-bezier(.3,.6,.6,1) ${s(C + 0.05 + (i % 6) * 0.06)} both`, `fadeOut .4s ease ${s(C + 2.4 + (i % 5) * 0.3)} forwards`);
+    }
+  }
+  if (D.neon10) {
+    const N = D.neon10;
+    const n = el('abs neon10', `<i class="hilo" style="left:40px"></i><i class="hilo" style="right:40px"></i><div class="caja"><b>${N.texto}</b><span>${N.sub}</span></div>`);
+    const b = n.querySelector('b');
+    ruletas.push(t => {
+      const d = t - N.desde; if (d < 0) { n.style.opacity = 0; return; }
+      const fin = N.hasta && t > N.hasta ? 1 - cl10((t - N.hasta) / .4) : 1;
+      n.style.opacity = fin;
+      const caida = eo10(cl10(d / .45)), sw = Math.sin(d * 4.2) * 9 * Math.exp(-d * 1.1) + Math.sin(t * 1.6) * 1.2;
+      n.style.transform = `translateY(${-320 * (1 - caida)}px) rotate(${sw}deg)`;
+      // parpadeo de neón al encender y de vez en cuando
+      const on = d < .9 ? (Math.floor(d * 14) % 3 ? 1 : .25) : ((Math.floor(t * 10) % 37 === 0) ? .4 : 1);
+      b.style.opacity = on;
+    });
+  }
+  (D.rotulos10 || []).forEach(r => {
+    const e = el('abs rot10', `<div class="n">${r.n}</div><div class="t">${r.txt}<small>${r.sub}</small></div>`);
+    anim(e, `izq10 .55s ${EASE_IN} ${s(r.desde)} both`, `fadeOut .3s ease ${s(r.hasta - .3)} forwards`);
+  });
+  if (D.fin10) {
+    const F = D.fin10, e = el('abs fin10', `<b>${F.texto}</b><span>${F.sub}</span>`);
+    anim(e, `sube10 .6s ${EASE_IN} ${s(F.desde)} both`);
+  }
 
   // ===== Navideña Cerro Navia: vuelo RNZ-03 =====
   const AVION = c => `<svg viewBox="0 0 64 64"><path d="M60 30 L36 26 L22 6 L16 6 L24 26 L10 25 L5 17 L1 17 L4 32 L1 47 L5 47 L10 39 L24 38 L16 58 L22 58 L36 38 L60 34 Q64 32 60 30Z" fill="${c}"/></svg>`;

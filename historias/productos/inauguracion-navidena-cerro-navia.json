@@ -1,0 +1,123 @@
+{
+  "slug": "inauguracion-navidena-cerro-navia",
+  "transicion": {
+    "tipo": "fade",
+    "dur": 0.034
+  },
+  "clips": [
+    {
+      "video": "../entrada/inaug-1337.mov",
+      "inicio": 0.0,
+      "dur": 3.0,
+      "fx": "gblur=sigma=24,eq=brightness=-0.14",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    },
+    {
+      "video": "../entrada/inaug-1337.mov",
+      "inicio": 1.0,
+      "dur": 4.6,
+      "trans": {
+        "tipo": "fadewhite",
+        "dur": 0.35
+      },
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    },
+    {
+      "video": "../entrada/inaug-pagina1.mp4",
+      "inicio": 0,
+      "dur": 0.8
+    },
+    {
+      "video": "../entrada/inaug-1338.mov",
+      "inicio": 0.8,
+      "dur": 3.9,
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    },
+    {
+      "video": "../entrada/inaug-pagina2.mp4",
+      "inicio": 0,
+      "dur": 0.8
+    },
+    {
+      "video": "../entrada/inaug-1339.mov",
+      "inicio": 0.8,
+      "dur": 3.6,
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    },
+    {
+      "video": "../entrada/inaug-pagina3.mp4",
+      "inicio": 0,
+      "dur": 0.8
+    },
+    {
+      "video": "../entrada/inaug-1340.mov",
+      "inicio": 0.8,
+      "dur": 6.4,
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    }
+  ],
+  "segmentos": [],
+  "luces": {
+    "desde": 0.0
+  },
+  "nieve": {
+    "desde": 0.0,
+    "n": 30
+  },
+  "inaugura": {
+    "corte": 2.6,
+    "chip": "✦ NAVIDEÑA CERRO NAVIA 2026 ✦",
+    "pre": "HOY ES LA",
+    "titulo": "GRAN<br>INAUGURACIÓN"
+  },
+  "neon10": {
+    "desde": 3.4,
+    "texto": "Abierto",
+    "sub": "ROPA NEW.Z"
+  },
+  "rotulos10": [
+    {
+      "desde": 4.7,
+      "hasta": 7.15,
+      "n": "01",
+      "txt": "Poleras y pantalones",
+      "sub": "Lo nuevo de la temporada"
+    },
+    {
+      "desde": 8.2,
+      "hasta": 11.8,
+      "n": "02",
+      "txt": "Jeans y shorts",
+      "sub": "Para todos los gustos"
+    },
+    {
+      "desde": 12.8,
+      "hasta": 16.1,
+      "n": "03",
+      "txt": "Faldas, skorts y tops",
+      "sub": "Para lucirse estas fiestas"
+    },
+    {
+      "desde": 17.1,
+      "hasta": 24,
+      "n": "04",
+      "txt": "Carteras y accesorios",
+      "sub": "El regalo perfecto"
+    }
+  ],
+  "fin10": {
+    "desde": 20.4,
+    "texto": "¡Te esperamos!",
+    "sub": "NAVIDEÑA DE CERRO NAVIA"
+  }
+}

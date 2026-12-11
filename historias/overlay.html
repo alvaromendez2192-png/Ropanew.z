@@ -1628,6 +1628,27 @@
   .fin10 span { font: 700 22px 'Poppins'; letter-spacing: 4px; color: #fff; }
   @keyframes izq10 { from { opacity: 0; transform: translateX(-120px) } to { opacity: 1; transform: none } }
   @keyframes sube10 { from { opacity: 0; transform: translate(-50%, 60px) } to { opacity: 1; transform: translate(-50%, 0) } }
+  /* ===== Noticiero navideño EN VIVO (11) ===== */
+  .vivo11 { left: 36px; top: 214px; display: flex; align-items: center; gap: 12px; z-index: 45; opacity: 0; }
+  .vivo11 .rec { display: flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 10px; background: #e3162b; font: 800 26px 'Poppins'; letter-spacing: 3px; box-shadow: 0 6px 18px rgba(227,22,43,.5); }
+  .vivo11 .rec i { width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .vivo11 .ojo { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 10px; background: rgba(0,0,0,.5); backdrop-filter: blur(6px); font: 700 24px 'Poppins'; }
+  .canal11 { right: 36px; top: 210px; z-index: 45; opacity: 0; text-align: right; font: 400 34px 'Anton'; letter-spacing: 1px; line-height: 1; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.6); }
+  .canal11 small { display: block; font: 700 15px 'Poppins'; letter-spacing: 4px; color: #ffd56b; margin-top: 4px; }
+  .ultimo11 { left: 0; right: 0; top: 330px; z-index: 44; opacity: 0; }
+  .ultimo11 .tag { display: inline-block; margin-left: 50px; padding: 10px 24px; background: #ffd23f; color: #7a0010; font: 400 46px 'Anton'; letter-spacing: 2px; transform: skewX(-8deg); }
+  .ultimo11 .tit { margin: 0 40px 0 50px; padding: 22px 30px; background: linear-gradient(90deg, rgba(160,8,22,.95), rgba(210,20,40,.9)); border-left: 10px solid #ffd23f;
+    font: 900 64px 'Poppins'; line-height: 1.05; color: #fff; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+  .ultimo11 .tit small { display: block; font: 600 27px 'Poppins'; color: #ffe9b0; margin-top: 10px; }
+  .lt11 { left: 40px; top: 1440px; z-index: 44; opacity: 0; }
+  .lt11 .l { display: inline-block; padding: 6px 18px; background: #ffd23f; color: #7a0010; font: 800 20px 'Poppins'; letter-spacing: 4px; }
+  .lt11 .t { padding: 12px 30px 14px 24px; background: rgba(150,8,20,.92); border-left: 8px solid #ffd23f; font: 800 44px 'Poppins'; line-height: 1.05; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .lt11 .t small { display: block; font: 500 22px 'Poppins'; color: #ffe9b0; margin-top: 4px; }
+  .ticker11 { left: 0; right: 0; top: 1622px; height: 54px; z-index: 44; overflow: hidden; opacity: 0; background: rgba(8,10,25,.85); border-top: 3px solid #ffd23f; display: flex; align-items: center; }
+  .ticker11 .ch { position: absolute; left: 0; top: 0; bottom: 0; z-index: 2; padding: 0 18px; display: flex; align-items: center; background: #ffd23f; color: #7a0010; font: 400 28px 'Anton'; letter-spacing: 1px; }
+  .ticker11 .cinta { position: absolute; left: 0; white-space: nowrap; font: 700 25px 'Poppins'; letter-spacing: 2px; color: #fff; }
+  .ticker11 .cinta b { color: #ffd23f; margin: 0 18px; }
+  .cora11 { width: 46px; height: 46px; z-index: 43; opacity: 0; }
 </style>
 </head>
 <body>
@@ -2904,6 +2925,49 @@
   if (D.fin10) {
     const F = D.fin10, e = el('abs fin10', `<b>${F.texto}</b><span>${F.sub}</span>`);
     anim(e, `sube10 .6s ${EASE_IN} ${s(F.desde)} both`);
+  }
+
+  // ===== Noticiero navideño EN VIVO (11) =====
+  if (D.vivo11) {
+    const V = D.vivo11;
+    const ojo = '<svg width="28" height="20" viewBox="0 0 28 20"><path d="M1 10 Q14 -6 27 10 Q14 26 1 10Z" fill="#fff"/><circle cx="14" cy="10" r="5" fill="#111"/></svg>';
+    const b = el('abs vivo11', `<div class="rec"><i></i>EN VIVO</div><div class="ojo">${ojo}<span></span></div>`);
+    const c = el('abs canal11', `${V.canal}<small>${V.sub}</small>`);
+    anim(b, `fadeIn .4s ease ${s(V.desde)} both`); anim(c, `fadeIn .4s ease ${s(V.desde + .2)} both`);
+    const dot = b.querySelector('.rec i'), cnt = b.querySelector('.ojo span');
+    ruletas.push(t => { dot.style.opacity = Math.floor(t * 1.6) % 2 ? .25 : 1;
+      cnt.textContent = (V.vistas + Math.floor(t * 7.3 + Math.sin(t * 3) * 2)).toLocaleString('es-CL'); });
+  }
+  if (D.ultimo11) {
+    const U = D.ultimo11, u = el('abs ultimo11', `<div class="tag">${U.tag}</div><div class="tit">${U.titulo}<small>${U.sub}</small></div>`);
+    anim(u, `fadeIn .01s linear ${s(U.desde)} both`, `fadeOut .35s ease ${s(U.hasta - .35)} forwards`);
+    anim(u.querySelector('.tag'), `izq10 .45s ${EASE_IN} ${s(U.desde)} both`);
+    anim(u.querySelector('.tit'), `izq10 .55s ${EASE_IN} ${s(U.desde + .2)} both`);
+  }
+  (D.lt11 || []).forEach(r => {
+    const e = el('abs lt11', `<div class="l">${r.l}</div><div class="t">${r.t}<small>${r.sub}</small></div>`);
+    anim(e, `fadeIn .01s linear ${s(r.desde)} both`, `fadeOut .3s ease ${s(r.hasta - .3)} forwards`);
+    anim(e.querySelector('.l'), `izq10 .4s ${EASE_IN} ${s(r.desde)} both`);
+    anim(e.querySelector('.t'), `izq10 .5s ${EASE_IN} ${s(r.desde + .12)} both`);
+  });
+  if (D.ticker11) {
+    const T = D.ticker11, frase = T.frases.map(f => `${f}<b>✦</b>`).join('');
+    const k = el('abs ticker11', `<div class="cinta">${frase.repeat(6)}</div><div class="ch">${T.canal}</div>`);
+    anim(k, `fadeIn .4s ease ${s(T.desde)} both`);
+    const ci = k.querySelector('.cinta');
+    ruletas.push(t => { ci.style.transform = `translateX(${200 - (t - T.desde) * 150}px)`; });
+  }
+  if (D.corazones11) {
+    const H = D.corazones11, cols = ['#ff3d5a', '#ffffff', '#ffd23f', '#ff7aa8'];
+    const hs = [...Array(H.n)].map((_, i) => {
+      const h = el('abs cora11', `<svg viewBox="0 0 32 30"><path d="M16 29 C 6 21, 0 15, 0 8.5 A 8 8 0 0 1 16 5 A 8 8 0 0 1 32 8.5 C 32 15, 26 21, 16 29Z" fill="${cols[i % 4]}" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/></svg>`);
+      return { h, t0: H.desde + i * (H.cada || .55) + ((i * 37) % 10) / 30, x: 960 + ((i * 53) % 70), sw: 18 + (i * 7) % 20 };
+    });
+    ruletas.push(t => hs.forEach(o => {
+      const p = (t - o.t0) / 2.6; if (p < 0 || p > 1) { o.h.style.opacity = 0; return; }
+      o.h.style.opacity = Math.min(1, p * 8, (1 - p) * 3);
+      o.h.style.transform = `translate(${o.x + Math.sin(p * 9 + o.t0) * o.sw}px, ${1560 - p * 640}px) scale(${.6 + .5 * Math.min(1, p * 5)})`;
+    }));
   }
 
   // ===== Navideña Cerro Navia: vuelo RNZ-03 =====

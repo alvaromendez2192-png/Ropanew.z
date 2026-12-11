@@ -1,0 +1,126 @@
+{
+  "slug": "seguimos-navidena-cerro-navia",
+  "transicion": {
+    "tipo": "fade",
+    "dur": 0.034
+  },
+  "clips": [
+    {
+      "video": "../entrada/nav2-foto-paneo.mp4",
+      "inicio": 0,
+      "dur": 3.5
+    },
+    {
+      "video": "../entrada/nav2-pagina1.mp4",
+      "inicio": 0,
+      "dur": 0.8
+    },
+    {
+      "video": "../entrada/nav2-1353.mov",
+      "inicio": 0.8,
+      "dur": 3.6,
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    },
+    {
+      "video": "../entrada/nav2-pagina2.mp4",
+      "inicio": 0,
+      "dur": 0.8
+    },
+    {
+      "video": "../entrada/nav2-1354.mov",
+      "inicio": 0.8,
+      "dur": 5.0,
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    },
+    {
+      "video": "../entrada/nav2-pagina3.mp4",
+      "inicio": 0,
+      "dur": 0.8
+    },
+    {
+      "video": "../entrada/nav2-1356.mov",
+      "inicio": 3.2,
+      "dur": 4.6,
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    }
+  ],
+  "segmentos": [],
+  "luces": {
+    "desde": 0
+  },
+  "nieve": {
+    "desde": 0,
+    "n": 34
+  },
+  "vivo11": {
+    "desde": 0.1,
+    "vistas": 1240,
+    "canal": "NAVIDEÑA TV",
+    "sub": "CERRO NAVIA"
+  },
+  "ultimo11": {
+    "desde": 0.35,
+    "hasta": 3.45,
+    "tag": "ÚLTIMO MINUTO",
+    "titulo": "Ropa New.Z sigue en la Navideña",
+    "sub": "En vivo desde Cerro Navia, con todo el estilo"
+  },
+  "lt11": [
+    {
+      "desde": 4.5,
+      "hasta": 7.75,
+      "l": "AHORA EN PANTALLA",
+      "t": "Shorts y faldas",
+      "sub": "Listos para el calor de diciembre"
+    },
+    {
+      "desde": 8.85,
+      "hasta": 10.95,
+      "l": "AHORA EN PANTALLA",
+      "t": "Jeans para todos",
+      "sub": "Claros, oscuros, rectos y anchos"
+    },
+    {
+      "desde": 11.15,
+      "hasta": 13.5,
+      "l": "AHORA EN PANTALLA",
+      "t": "Carteras y accesorios",
+      "sub": "El detalle que completa el look"
+    },
+    {
+      "desde": 14.6,
+      "hasta": 16.85,
+      "l": "AHORA EN PANTALLA",
+      "t": "Buzos, pantalones y chaquetas",
+      "sub": "Comodidad para hombre y mujer"
+    },
+    {
+      "desde": 17.0,
+      "hasta": 20,
+      "l": "SEGUIMOS INFORMANDO",
+      "t": "¡Te esperamos en el puesto!",
+      "sub": "Navideña de Cerro Navia · Ropa New.Z"
+    }
+  ],
+  "ticker11": {
+    "desde": 0.6,
+    "canal": "RNZ",
+    "frases": [
+      "ROPA NEW.Z SIGUE EN LA NAVIDEÑA DE CERRO NAVIA",
+      "HOMBRE · MUJER · ACCESORIOS",
+      "VEN A VERNOS Y PRUÉBATE TU LOOK",
+      "GRACIAS POR VISITARNOS"
+    ]
+  },
+  "corazones11": {
+    "desde": 4.3,
+    "n": 26,
+    "cada": 0.55
+  }
+}

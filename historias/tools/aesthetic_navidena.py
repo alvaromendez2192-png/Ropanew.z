@@ -14,17 +14,17 @@ def V(n): return f"../entrada/nav2-{n}.mov"
 
 def cuadros(video, t0, vel, f, dst):
     shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0), '-i', video[3:], '-vf',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{max(0, t0):.3f}', '-i', video[3:], '-vf',
         f"setpts=(PTS-STARTPTS)/{vel},{HD}scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,{f},fps=30",
-        '-frames:v', '24', f'{dst}/%03d.png'], check=True)
+        '-frames:v', str(NF), f'{dst}/%03d.png'], check=True)
 
 def franjas(nombre, A, B):
     a, b = f'{SC}/{nombre}_a', f'{SC}/{nombre}_b'
     cuadros(A['video'], A['inicio'] + A['dur'] * A.get('velocidad', 1), A.get('velocidad', 1), A['fx'], a)
-    cuadros(B['video'], B['inicio'] - 0.8 * B.get('velocidad', 1), B.get('velocidad', 1), B['fx'], b)
+    cuadros(B['video'], B['inicio'] - TD * B.get('velocidad', 1), B.get('velocidad', 1), B['fx'], b)
     out = f'entrada/{nombre}.mp4'
     subprocess.run(['node', 'tools/franjas.js', a, b, out], check=True)
-    return {"video": "../" + out, "inicio": 0, "dur": 0.8, "saturacion": 0.94}
+    return {"video": "../" + out, "inicio": 0, "dur": TD, "saturacion": 0.94}
 
 # Tríptico: tres ángulos de los buzos lado a lado, cada panel con su propio movimiento.
 def triptico(out, t0, dur):
@@ -39,14 +39,15 @@ def triptico(out, t0, dur):
         '-c:v', 'libx264', '-crf', '14', '-preset', 'slow', out], check=True)
 
 os.makedirs(SC, exist_ok=True)
-c1 = dict(video=V('1354'), inicio=6.5, dur=3.6, velocidad=0.55, fx=fx(SLOW), **H)                       # tops en cámara lenta
-c2 = dict(video=V("1353"), inicio=4.0, dur=2.4, fx=fx("crop=iw*0.74:ih*0.74:0:ih*0.26," + TILT_L), trans={"tipo": "fade", "dur": 0.5}, **H)  # shorts, inclinado
-c4 = dict(video=V('1354'), inicio=0.8, dur=2.4, fx=fx(PUNCH), **H)                                       # jeans, acercamiento
-c5 = dict(video=V('1354'), inicio=3.4, dur=2.0, fx=fx("hflip"), trans={"tipo": "zoomin", "dur": 0.3}, **H)  # carteras, espejo
-c7 = dict(video=V('1356'), inicio=0.8, dur=1.9, fx=fx(TILT_R), **H)                                      # chaquetas
-triptico('entrada/nav3-triptico.mp4', 4.0, 3.2)
-c8 = dict(video="../entrada/nav3-triptico.mp4", inicio=0, dur=3.2, saturacion=0.94, trans={"tipo": "wipeleft", "dur": 0.35})
-c9 = dict(video=V('1353'), inicio=5.6, dur=3.4, velocidad=0.6, fx=fx(SLOW), trans={"tipo": "fade", "dur": 0.5}, **H)
+TD, NF = 1.2, 36  # franjas más largas y suaves
+c1 = dict(video=V('1354'), inicio=6.5, dur=4.0, velocidad=0.5, fx=fx(SLOW), **H)                       # tops en cámara lenta
+c2 = dict(video=V("1353"), inicio=4.0, dur=3.0, velocidad=0.75, fx=fx("crop=iw*0.74:ih*0.74:0:ih*0.26," + TILT_L), trans={"tipo": "fade", "dur": 0.8}, **H)  # shorts, inclinado
+c4 = dict(video=V('1354'), inicio=0.9, dur=3.2, velocidad=0.75, fx=fx(PUNCH), **H)                                       # jeans, acercamiento
+c5 = dict(video=V('1354'), inicio=3.4, dur=2.8, velocidad=0.75, fx=fx("hflip"), trans={"tipo": "zoomin", "dur": 0.5}, **H)  # carteras, espejo
+c7 = dict(video=V('1356'), inicio=0.9, dur=2.4, velocidad=0.75, fx=fx(TILT_R), **H)                                      # chaquetas
+triptico('entrada/nav3-triptico.mp4', 3.4, 4.3)
+c8 = dict(video="../entrada/nav3-triptico.mp4", inicio=0, dur=4.3, saturacion=0.94, trans={"tipo": "wipeleft", "dur": 0.6})
+c9 = dict(video=V('1353'), inicio=6.0, dur=3.6, velocidad=0.5, fx=fx(SLOW), trans={"tipo": "fade", "dur": 0.8}, **H)
 s3 = franjas('nav3-franjas1', c2, c4)
 s6 = franjas('nav3-franjas2', c5, c7)
 clips = [c1, c2, s3, c4, c5, s6, c7, c8, c9]

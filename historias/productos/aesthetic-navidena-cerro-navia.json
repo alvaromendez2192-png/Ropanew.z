@@ -1,0 +1,161 @@
+{
+  "slug": "aesthetic-navidena-cerro-navia",
+  "transicion": {
+    "tipo": "fade",
+    "dur": 0.034
+  },
+  "clips": [
+    {
+      "video": "../entrada/nav2-1354.mov",
+      "inicio": 6.5,
+      "dur": 3.6,
+      "velocidad": 0.55,
+      "fx": "scale=1240:2204,crop=1080:1920:x='80+26*t':y='142-22*t',colorbalance=rs=.04:gs=.01:bs=-.04:rh=.05:bh=-.04,curves=all='0/0.035 0.5/0.5 1/0.97',vignette=PI/4.5",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "saturacion": 0.94
+    },
+    {
+      "video": "../entrada/nav2-1353.mov",
+      "inicio": 4.0,
+      "dur": 2.4,
+      "fx": "crop=iw*0.74:ih*0.74:0:ih*0.26,scale=1260:2240,rotate=-0.055:ow=1080:oh=1920,colorbalance=rs=.04:gs=.01:bs=-.04:rh=.05:bh=-.04,curves=all='0/0.035 0.5/0.5 1/0.97',vignette=PI/4.5",
+      "trans": {
+        "tipo": "fade",
+        "dur": 0.5
+      },
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "saturacion": 0.94
+    },
+    {
+      "video": "../entrada/nav3-franjas1.mp4",
+      "inicio": 0,
+      "dur": 0.8,
+      "saturacion": 0.94
+    },
+    {
+      "video": "../entrada/nav2-1354.mov",
+      "inicio": 0.8,
+      "dur": 2.4,
+      "fx": "scale=1300:2311,crop=1080:1920:x=110:y=196,colorbalance=rs=.04:gs=.01:bs=-.04:rh=.05:bh=-.04,curves=all='0/0.035 0.5/0.5 1/0.97',vignette=PI/4.5",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "saturacion": 0.94
+    },
+    {
+      "video": "../entrada/nav2-1354.mov",
+      "inicio": 3.4,
+      "dur": 2.0,
+      "fx": "hflip,colorbalance=rs=.04:gs=.01:bs=-.04:rh=.05:bh=-.04,curves=all='0/0.035 0.5/0.5 1/0.97',vignette=PI/4.5",
+      "trans": {
+        "tipo": "zoomin",
+        "dur": 0.3
+      },
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "saturacion": 0.94
+    },
+    {
+      "video": "../entrada/nav3-franjas2.mp4",
+      "inicio": 0,
+      "dur": 0.8,
+      "saturacion": 0.94
+    },
+    {
+      "video": "../entrada/nav2-1356.mov",
+      "inicio": 0.8,
+      "dur": 1.9,
+      "fx": "scale=1260:2240,rotate=0.05:ow=1080:oh=1920,colorbalance=rs=.04:gs=.01:bs=-.04:rh=.05:bh=-.04,curves=all='0/0.035 0.5/0.5 1/0.97',vignette=PI/4.5",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "saturacion": 0.94
+    },
+    {
+      "video": "../entrada/nav3-triptico.mp4",
+      "inicio": 0,
+      "dur": 3.2,
+      "saturacion": 0.94,
+      "trans": {
+        "tipo": "wipeleft",
+        "dur": 0.35
+      }
+    },
+    {
+      "video": "../entrada/nav2-1353.mov",
+      "inicio": 5.6,
+      "dur": 3.4,
+      "velocidad": 0.6,
+      "fx": "scale=1240:2204,crop=1080:1920:x='80+26*t':y='142-22*t',colorbalance=rs=.04:gs=.01:bs=-.04:rh=.05:bh=-.04,curves=all='0/0.035 0.5/0.5 1/0.97',vignette=PI/4.5",
+      "trans": {
+        "tipo": "fade",
+        "dur": 0.5
+      },
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "saturacion": 0.94
+    }
+  ],
+  "segmentos": [],
+  "cine12": {
+    "desde": 0.0
+  },
+  "polvo12": {
+    "n": 34
+  },
+  "titulo12": {
+    "desde": 0.35,
+    "hasta": 3.3000000000000003,
+    "pre": "noches de",
+    "titulo": "NAVIDEÑA",
+    "sub": "cerro navia · diciembre 2026"
+  },
+  "leak12": [
+    3.35,
+    15.564
+  ],
+  "cap12": [
+    {
+      "desde": 3.5500000000000003,
+      "hasta": 5.566,
+      "n": "i.",
+      "t": "shorts"
+    },
+    {
+      "desde": 6.382000000000001,
+      "hasta": 8.382000000000001,
+      "n": "ii.",
+      "t": "denim"
+    },
+    {
+      "desde": 8.632000000000001,
+      "hasta": 10.398,
+      "n": "iii.",
+      "t": "carteras"
+    },
+    {
+      "desde": 11.214,
+      "hasta": 12.814,
+      "n": "iv.",
+      "t": "abrigos"
+    },
+    {
+      "desde": 13.064,
+      "hasta": 15.514,
+      "n": "v.",
+      "t": "buzos"
+    }
+  ],
+  "fin12": {
+    "desde": 16.214,
+    "marca": "Ropa New.Z",
+    "texto": "te esperamos en la navideña",
+    "sub": "cerro navia"
+  }
+}

@@ -36,27 +36,39 @@ def clip(video, inicio, dur, fxT, vel=1, hdr=True):
     return c
 
 os.makedirs(SC, exist_ok=True)
+TILT_R = "scale=1260:2240,rotate=0.05:ow=1080:oh=1920"
+SUBE = "scale=1300:2311,crop=1080:1920:x=110:y='380-48*{T}'"           # la cámara sube por la prenda
+BAJA = "scale=1300:2311,crop=1080:1920:x=110:y='40+60*{T}'"            # la cámara baja por la prenda
+CUERO = "hflip,scale=1340:2382,crop=1080:1920:x=130:y=160"
+PAN_X = "scale=1300:2311,crop=1080:1920:x='30+40*{T}':y=200"
 c1 = clip(V(1384), 0.5, 4.4, PAN_A, vel=0.8)                    # shorts, paneo
-c2 = clip(V(1385, 'mp4'), 0.6, 4.6, TILT_L, hdr=False)          # polerones, inclinado
-c3 = clip(V(1385, 'mp4'), 9.0, 4.4, PUNCH, hdr=False)           # pantalones, de cerca
-c4 = clip(V(1386), 1.1, 3.6, POLERA, vel=0.75)                  # poleras
-c5 = clip(V(1384), 4.6, 4.6, PAN_B, vel=0.6)                    # jeans en espejo, cámara lenta
-main = [c1, c2, c3, c4, c5]
+c2 = clip(V(1385, 'mp4'), 0.6, 4.0, TILT_L, hdr=False)          # polerones, inclinado
+c3 = clip(V(1385, 'mp4'), 9.0, 3.8, PUNCH, hdr=False)           # pantalones, de cerca
+c4 = clip(V(1389, 'mp4'), 1.2, 3.8, SUBE, vel=0.9, hdr=False)   # jeans colgados, la cámara sube
+c5 = clip(V(1391, 'mp4'), 4.0, 3.4, CUERO, hdr=False)           # chaqueta de cuero, espejo
+c6 = clip(V(1391, 'mp4'), 8.6, 2.8, TILT_R, hdr=False)          # chaqueta denim militar
+c6['trans'] = {"tipo": "zoomin", "dur": 0.4}
+c7 = clip(V(1389, 'mp4'), 16.5, 3.6, PAN_X, hdr=False)          # conjunto Paris
+c8 = clip(V(1389, 'mp4'), 28.8, 4.4, BAJA, vel=0.85, hdr=False) # faldas, la cámara baja
+c9 = clip(V(1384), 4.6, 4.6, PAN_B, vel=0.6)                    # jeans en espejo, cámara lenta (cierre)
+main = [c1, c2, c3, c4, c5, c6, c7, c8, c9]
+modos = ["SHORTS", "POLERONES", "PANTALONES", "JEANS", "CHAQUETAS", None, "CONJUNTOS", "FALDAS", "Y MUCHO MÁS ✦"]
 clips = [c1]
 for i in range(1, len(main)):
-    clips += [obturador(f'cam-obturador{i}', main[i - 1], main[i]), main[i]]
+    if 'trans' in main[i]: clips.append(main[i])
+    else: clips += [obturador(f'cam-obturador{i}', main[i - 1], main[i]), main[i]]
 for c in clips: c.pop('fxT', None)
 tr = {"tipo": "fade", "dur": 0.034}; t = 0; ini = []
 for i, c in enumerate(clips):
-    if i: t -= tr['dur']
+    if i: t -= c.get('trans', tr)['dur']
     ini.append(round(t, 3)); t += c['dur']
 print('inicios', ini, 'total', round(t, 2))
-cortes = [ini[k] + TD / 2 for k in (1, 3, 5, 7)]  # momento del disparo (iris cerrado)
+cortes = [ini[k] + TD / 2 for k, c in enumerate(clips) if 'obturador' in c['video']]
+fpos = [(540, 900), (560, 860), (520, 960), (540, 820), (560, 900), (520, 940), (540, 1000), (520, 940)]
 D = {"slug": "modo-camara-navidena", "transicion": tr, "clips": clips, "segmentos": [],
   "nieve": {"desde": 0, "n": 26},
   "visor13": {"izq": "ISO 800 · 1/60 · ƒ1.8", "der": "NAVIDEÑA CERRO NAVIA"},
-  "foco13": [{"t": 0.4, "x": 540, "y": 900}, {"t": cortes[0] + 0.3, "x": 560, "y": 860}, {"t": cortes[1] + 0.3, "x": 520, "y": 960},
-             {"t": cortes[2] + 0.3, "x": 560, "y": 1000}, {"t": cortes[3] + 0.3, "x": 520, "y": 940}],
-  "modos13": {"items": ["SHORTS", "POLERONES", "PANTALONES", "POLERAS", "JEANS"], "cambios": cortes},
+  "foco13": [{"t": tt, "x": x, "y": y} for tt, (x, y) in zip([0.4] + [c + 0.3 for c in cortes], fpos)],
+  "modos13": {"items": [m for m in modos if m], "cambios": cortes},
   "fin13": {"desde": round(t - 2.6, 2), "texto": "Te esperamos en la Navideña", "sub": "CERRO NAVIA ✦ ROPA NEW.Z"}}
 json.dump(D, open('productos/modo-camara-navidena.json', 'w'), ensure_ascii=False, indent=2)

@@ -1,0 +1,127 @@
+{
+  "slug": "modo-camara-navidena",
+  "transicion": {
+    "tipo": "fade",
+    "dur": 0.034
+  },
+  "clips": [
+    {
+      "video": "../entrada/cam-1384.mov",
+      "inicio": 0.5,
+      "dur": 4.4,
+      "fx": "scale=1300:2311,crop=1080:1920:x='40+22*t':y='330-12*t'",
+      "velocidad": 0.8,
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    },
+    {
+      "video": "../entrada/cam-obturador1.mp4",
+      "inicio": 0,
+      "dur": 0.7
+    },
+    {
+      "video": "../entrada/cam-1385.mp4",
+      "inicio": 0.6,
+      "dur": 4.6,
+      "fx": "scale=1260:2240,rotate=-0.05:ow=1080:oh=1920"
+    },
+    {
+      "video": "../entrada/cam-obturador2.mp4",
+      "inicio": 0,
+      "dur": 0.7
+    },
+    {
+      "video": "../entrada/cam-1385.mp4",
+      "inicio": 9.0,
+      "dur": 4.4,
+      "fx": "scale=1300:2311,crop=1080:1920:x=110:y=150"
+    },
+    {
+      "video": "../entrada/cam-obturador3.mp4",
+      "inicio": 0,
+      "dur": 0.7
+    },
+    {
+      "video": "../entrada/cam-1386.mov",
+      "inicio": 1.1,
+      "dur": 3.6,
+      "fx": "crop=iw*0.76:ih*0.76:0:ih*0.24,scale=1260:2240,rotate=0.05:ow=1080:oh=1920",
+      "velocidad": 0.75,
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    },
+    {
+      "video": "../entrada/cam-obturador4.mp4",
+      "inicio": 0,
+      "dur": 0.7
+    },
+    {
+      "video": "../entrada/cam-1384.mov",
+      "inicio": 4.6,
+      "dur": 4.6,
+      "fx": "hflip,scale=1340:2382,crop=1080:1920:x='200-20*t':y='440+4*t'",
+      "velocidad": 0.6,
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    }
+  ],
+  "segmentos": [],
+  "nieve": {
+    "desde": 0,
+    "n": 26
+  },
+  "visor13": {
+    "izq": "ISO 800 · 1/60 · ƒ1.8",
+    "der": "NAVIDEÑA CERRO NAVIA"
+  },
+  "foco13": [
+    {
+      "t": 0.4,
+      "x": 540,
+      "y": 900
+    },
+    {
+      "t": 5.015999999999999,
+      "x": 560,
+      "y": 860
+    },
+    {
+      "t": 10.248000000000001,
+      "x": 520,
+      "y": 960
+    },
+    {
+      "t": 15.280000000000001,
+      "x": 560,
+      "y": 1000
+    },
+    {
+      "t": 19.512,
+      "x": 520,
+      "y": 940
+    }
+  ],
+  "modos13": {
+    "items": [
+      "SHORTS",
+      "POLERONES",
+      "PANTALONES",
+      "POLERAS",
+      "JEANS"
+    ],
+    "cambios": [
+      4.715999999999999,
+      9.948,
+      14.98,
+      19.212
+    ]
+  },
+  "fin13": {
+    "desde": 21.53,
+    "texto": "Te esperamos en la Navideña",
+    "sub": "CERRO NAVIA ✦ ROPA NEW.Z"
+  }
+}

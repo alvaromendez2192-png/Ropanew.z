@@ -1670,6 +1670,23 @@
   .fin12 .ln { width: 0; height: 2px; margin: 22px auto 16px; background: linear-gradient(90deg, transparent, #e9c98a, transparent); }
   .fin12 .tx { font: 300 26px 'Poppins'; letter-spacing: 9px; color: #f1e6d2; }
   .fin12 .sb { font: italic 400 44px 'Playfair Display'; color: #e9c98a; margin-top: 6px; }
+  /* ===== Modo cámara (13) ===== */
+  .esq13 { width: 70px; height: 70px; border: 0 solid rgba(255,255,255,.85); z-index: 44; filter: drop-shadow(0 0 6px rgba(0,0,0,.6)); }
+  .hud13 { top: 214px; font: 600 22px 'Poppins'; letter-spacing: 3px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.7); z-index: 44; }
+  .hud13 i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #ffd23f; margin-right: 10px; vertical-align: 1px; }
+  .foco13 { width: 190px; height: 190px; margin: -95px; border: 3px solid #ffd23f; z-index: 44; opacity: 0; box-shadow: 0 0 10px rgba(0,0,0,.4); }
+  .foco13::before, .foco13::after { content: ''; position: absolute; background: #ffd23f; }
+  .foco13::before { left: 50%; top: -14px; width: 3px; height: 12px; } .foco13::after { left: 50%; bottom: -14px; width: 3px; height: 12px; }
+  .foco13 .sol { position: absolute; right: -46px; top: 30px; width: 3px; height: 130px; background: rgba(255,210,63,.6); }
+  .foco13 .sol b { position: absolute; left: -11px; width: 25px; height: 25px; border-radius: 50%; border: 3px solid #ffd23f; background: rgba(0,0,0,.25); }
+  .modos13 { left: 0; right: 0; top: 1600px; height: 60px; z-index: 45; overflow: visible; }
+  .modos13 .fila { position: absolute; top: 0; display: flex; gap: 46px; white-space: nowrap; }
+  .modos13 span { font: 700 29px 'Poppins'; letter-spacing: 3px; color: rgba(255,255,255,.55); text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+  .modos13 span.on { color: #ffd23f; }
+  .modos13 .pto { position: absolute; left: 532px; top: 50px; width: 12px; height: 12px; border-radius: 50%; background: #ffd23f; box-shadow: 0 0 10px #ffd23f; }
+  .fin13 { left: 0; right: 0; top: 1440px; text-align: center; z-index: 45; opacity: 0; text-shadow: 0 4px 20px rgba(0,0,0,.7); }
+  .fin13 b { display: block; font: italic 700 60px 'Playfair Display'; color: #fff; }
+  .fin13 span { font: 600 22px 'Poppins'; letter-spacing: 7px; color: #ffd23f; }
 </style>
 </head>
 <body>
@@ -3041,6 +3058,49 @@
       const ap = (e, x) => { const p = eo10(cl10(x)); e.style.opacity = p; e.style.filter = `blur(${(1 - p) * 12}px)`; e.style.transform = `translateY(${(1 - p) * 20}px)`; };
       ap(m, d / .9); ln.style.width = 560 * eo10(cl10((d - .6) / .9)) + 'px'; ap(tx, (d - .9) / .7); ap(sb, (d - 1.2) / .7);
     });
+  }
+
+  // ===== Modo cámara (13): visor, foco, carrusel de modos =====
+  if (D.visor13) {
+    const Vz = D.visor13, m = 60, top = 270, bot = 1560;
+    [[m, top, 'Top', 'Left'], [1080 - m - 70, top, 'Top', 'Right'], [m, bot, 'Bottom', 'Left'], [1080 - m - 70, bot, 'Bottom', 'Right']].forEach(([x, y, a, b]) => {
+      const e = el('abs esq13', ''); Object.assign(e.style, { left: x + 'px', top: y + 'px', ['border' + a + 'Width']: '4px', ['border' + b + 'Width']: '4px' });
+      anim(e, `fadeIn .5s ease .1s both`);
+    });
+    const l = el('abs hud13', `<i></i>${Vz.izq}`); l.style.left = '60px';
+    const r = el('abs hud13', Vz.der); r.style.right = '60px';
+    anim(l, `fadeIn .5s ease .2s both`); anim(r, `fadeIn .5s ease .3s both`);
+    const dot = l.querySelector('i');
+    ruletas.push(t => { dot.style.opacity = Math.floor(t * 2) % 2 ? .3 : 1; });
+  }
+  (D.foco13 || []).forEach(f => {
+    const e = el('abs foco13', '<div class="sol"><b></b></div>'), sol = e.querySelector('.sol b');
+    Object.assign(e.style, { left: f.x + 'px', top: f.y + 'px' });
+    ruletas.push(t => {
+      const d = t - f.t; if (d < 0 || d > 1.5) { e.style.opacity = 0; return; }
+      const p = eo10(cl10(d / .35));
+      e.style.transform = `scale(${1.45 - .45 * p})`;
+      e.style.opacity = (d < .7 ? (Math.floor(d * 10) % 2 && d > .35 ? .55 : 1) : 1) * (1 - cl10((d - 1.1) / .4));
+      sol.style.top = (90 - 60 * eo10(cl10((d - .3) / .6))) + 'px';
+    });
+  });
+  if (D.modos13) {
+    const M = D.modos13, w = el('abs modos13', `<div class="fila">${M.items.map(x => `<span>${x}</span>`).join('')}</div><i class="pto"></i>`);
+    anim(w, `fadeIn .5s ease .2s both`);
+    const fila = w.querySelector('.fila'), sp = [...fila.children];
+    let cent = null;
+    ruletas.push(t => {
+      if (!cent) cent = sp.map(s2 => s2.offsetLeft + s2.offsetWidth / 2);
+      let k = 0; M.cambios.forEach((c, i) => { if (t >= c - .15) k = i + 1; });
+      const ant = Math.max(0, k - 1), tc = k ? M.cambios[k - 1] - .15 : 0, p = k ? eo10(cl10((t - tc) / .45)) : 1;
+      const x = cent[ant] + (cent[k] - cent[ant]) * p;
+      fila.style.transform = `translateX(${540 - x}px)`;
+      sp.forEach((s2, i) => s2.classList.toggle('on', i === k));
+    });
+  }
+  if (D.fin13) {
+    const F = D.fin13, e = el('abs fin13', `<b>${F.texto}</b><span>${F.sub}</span>`);
+    anim(e, `subir .7s ease-out ${s(F.desde)} both`);
   }
 
   // ===== Navideña Cerro Navia: vuelo RNZ-03 =====

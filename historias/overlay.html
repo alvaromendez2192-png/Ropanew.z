@@ -1709,6 +1709,31 @@
   .fin14 b { display: block; font: italic 900 44px 'Playfair Display'; line-height: 1.1; }
   .fin14 span { display: block; margin-top: 8px; font: 800 24px 'Poppins'; letter-spacing: 6px; color: #8a5a22; }
   .fin14 span i { font: 400 30px 'Permanent Marker'; color: #c4161c; font-style: normal; }
+  /* ===== Tallas Navideña (15) ===== */
+  .guir15 { left: -20px; top: -10px; width: 1120px; height: 190px; z-index: 46; }
+  .inv15 { left: 110px; right: 110px; top: 520px; z-index: 46; text-align: center; padding: 70px 40px 60px; border-radius: 6px;
+    background: radial-gradient(ellipse at 50% 30%, #1f4a33, #0f2a1d 75%); color: #f3e7cc;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 0 3px #c9a24a, inset 0 0 0 12px #0f2a1d, inset 0 0 0 14px rgba(201,162,74,.6); }
+  .inv15 .mk { font: 700 22px 'Poppins'; letter-spacing: 10px; color: #c9a24a; }
+  .inv15 h2 { margin-top: 26px; font: italic 700 96px 'Playfair Display'; line-height: 1; color: #fff3d6; }
+  .inv15 .sb { margin-top: 14px; font: 400 32px 'Playfair Display'; color: #f3e7cc; }
+  .inv15 .ln { width: 0; height: 2px; margin: 34px auto 28px; background: linear-gradient(90deg, transparent, #c9a24a, transparent); }
+  .inv15 .lg { font: 700 26px 'Poppins'; letter-spacing: 6px; color: #fff; }
+  .inv15 .tl { margin-top: 12px; font: 400 30px 'Playfair Display'; letter-spacing: 6px; color: #c9a24a; }
+  .inv15 svg { position: absolute; }
+  .tal15 { left: 0; right: 0; top: 1500px; z-index: 45; text-align: center; opacity: 0; text-shadow: 0 3px 16px rgba(0,0,0,.7); }
+  .tal15 .tt { font: italic 700 62px 'Playfair Display'; color: #fff; line-height: 1; }
+  .tal15 .tt b { font-style: normal; font-weight: 900; color: #e9c98a; margin-left: 10px; }
+  .tal15 .tt small { display: block; font: 600 18px 'Poppins'; letter-spacing: 8px; color: #f1e6d2; margin-top: 8px; font-style: normal; }
+  .tal15 .fila { margin: 18px auto 0; display: inline-flex; align-items: center; gap: 0; padding: 10px 26px; border-radius: 999px; background: rgba(10,25,18,.55); backdrop-filter: blur(6px); border: 1.5px solid rgba(201,162,74,.7); }
+  .tal15 .fila span { font: 700 24px 'Poppins'; letter-spacing: 2px; color: rgba(255,255,255,.45); padding: 0 14px; transition: none; }
+  .tal15 .fila span.on { color: #e9c98a; }
+  .tal15 .fila i { width: 26px; height: 1.5px; background: rgba(201,162,74,.6); }
+  .fin15 { left: 80px; right: 80px; top: 1450px; z-index: 46; text-align: center; padding: 34px 30px 30px; border-radius: 6px; opacity: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(31,74,51,.94), rgba(15,42,29,.94) 75%); color: #f3e7cc;
+    box-shadow: 0 20px 60px rgba(0,0,0,.55), inset 0 0 0 3px #c9a24a, inset 0 0 0 10px rgba(15,42,29,.0), inset 0 0 0 12px rgba(201,162,74,.5); }
+  .fin15 b { display: block; font: italic 700 60px 'Playfair Display'; color: #fff3d6; line-height: 1.1; }
+  .fin15 span { display: block; margin-top: 14px; font: 600 20px 'Poppins'; letter-spacing: 5px; color: #c9a24a; }
 </style>
 </head>
 <body>
@@ -3177,6 +3202,55 @@
   if (D.fin14) {
     const F = D.fin14, e = el('abs fin14', `<b>${F.texto}</b><span>${F.sub}</span>`);
     anim(e, `subir .7s ease-out ${s(F.desde)} both`);
+  }
+
+  // ===== Tallas Navideña (15): guirnalda, invitación, tallas =====
+  const ACEBO15 = (x, y, r = 0, e = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})">
+    <path d="M0 0 C 14 -10, 30 -6, 44 -18 C 40 -4, 48 4, 40 12 C 28 8, 14 12, 0 0Z" fill="#2f6b3e" stroke="#1d4428" stroke-width="2"/>
+    <path d="M0 0 C -14 -10, -30 -6, -44 -18 C -40 -4, -48 4, -40 12 C -28 8, -14 12, 0 0Z" fill="#2a6038" stroke="#1d4428" stroke-width="2"/>
+    <circle cx="-7" cy="-6" r="8" fill="#b3121f"/><circle cx="7" cy="-6" r="8" fill="#c9182a"/><circle cx="0" cy="5" r="8" fill="#a50f1c"/></g>`;
+  if (D.guirnalda15) {
+    const cur = x => 40 + 34 * Math.sin(x / 1120 * Math.PI * 3 - .4) + 18 * Math.sin(x / 1120 * Math.PI * 7);
+    let ag = '';
+    for (let i = 0; i < 520; i++) {
+      const x = (i * 2.15) % 1120, y = cur(x) + ((i * 37) % 23) - 11, a = ((i * 53) % 180) - 90, l = 22 + (i * 7) % 16;
+      const c = ['#1f4d2b', '#2a6b3a', '#173d22', '#34804a'][i % 4];
+      ag += `<line x1="${x}" y1="${y}" x2="${(x + Math.cos(a * Math.PI / 180) * l).toFixed(1)}" y2="${(y + Math.sin(a * Math.PI / 180) * l).toFixed(1)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`;
+    }
+    let luces = '';
+    for (let i = 0; i < 22; i++) { const x = 30 + i * 50, y = cur(x) + (i % 2 ? 12 : -6); luces += `<circle class="lz15" cx="${x}" cy="${y}" r="6" fill="#ffd98a"/>`; }
+    const w = el('abs guir15', `<svg width="1120" height="190" viewBox="0 0 1120 190"><defs><filter id="gl15"><feGaussianBlur stdDeviation="4"/></filter></defs>
+      ${ag}<g filter="url(#gl15)">${luces}</g><g>${luces}</g>${ACEBO15(160, cur(160) + 6, -10)}${ACEBO15(560, cur(560) + 6, 8, 1.1)}${ACEBO15(940, cur(940) + 6, -4)}</svg>`);
+    const lz = [...w.querySelectorAll('.lz15')];
+    ruletas.push(t => { w.style.opacity = cl10((t - D.guirnalda15.desde) / .5); lz.forEach((l, i) => l.setAttribute('opacity', .45 + .55 * Math.abs(Math.sin(t * 1.8 + i * 1.3)))); });
+  }
+  if (D.invita15) {
+    const I = D.invita15;
+    const w = el('abs inv15', `<svg width="860" height="760" viewBox="0 0 860 760" style="left:0;top:0">${ACEBO15(70, 70, -30, .9)}${ACEBO15(790, 70, 30, .9)}</svg>
+      <div class="mk">${I.marca}</div><h2>${I.titulo}</h2><div class="sb">${I.sub}</div><div class="ln"></div><div class="lg">${I.lugar.toUpperCase()}</div><div class="tl">${I.tallas}</div>`);
+    const ln = w.querySelector('.ln'), parts = [...w.querySelectorAll('.mk,h2,.sb,.lg,.tl')];
+    ruletas.push(t => {
+      const d = t - I.desde, ent = eo10(cl10(d / .7)), sal = cl10((t - I.hasta + .5) / .5);
+      w.style.opacity = ent * (1 - sal); w.style.transform = `translateY(${(1 - ent) * 60}px) scale(${1 - .06 * sal})`;
+      parts.forEach((e, k) => { const p = eo10(cl10((d - .3 - k * .18) / .6)); e.style.opacity = p; e.style.filter = `blur(${(1 - p) * 8}px)`; });
+      ln.style.width = 420 * eo10(cl10((d - .9) / .8)) + 'px';
+    });
+  }
+  if (D.tallas15) {
+    const T = D.tallas15, w = el('abs tal15', `<div class="tt">${T.pre}<b></b><small>${T.sub}</small></div>
+      <div class="fila">${T.items.map((x, i) => (i ? '<i></i>' : '') + `<span>${x}</span>`).join('')}</div>`);
+    const b = w.querySelector('.tt b'), tt = w.querySelector('.tt'), sp = [...w.querySelectorAll('.fila span')];
+    ruletas.push(t => {
+      w.style.opacity = cl10((t - T.desde) / .5) * (D.fin15 && t > D.fin15.desde ? 1 - cl10((t - D.fin15.desde) / .4) : 1);
+      let k = 0; T.cambios.forEach((c, i) => { if (t >= c) k = i; });
+      b.textContent = T.items[k];
+      const p = eo10(cl10((t - T.cambios[k]) / .5)); tt.style.opacity = p; tt.style.transform = `translateY(${(1 - p) * 20}px)`;
+      sp.forEach((s2, i) => { s2.classList.toggle('on', i === k); s2.style.transform = i === k ? `scale(${1 + .25 * p})` : 'none'; s2.style.display = 'inline-block'; });
+    });
+  }
+  if (D.fin15) {
+    const F = D.fin15, e = el('abs fin15', `<b>${F.texto}</b><span>${F.sub}</span>`);
+    anim(e, `subir .8s ease-out ${s(F.desde)} both`);
   }
 
   // ===== Navideña Cerro Navia: vuelo RNZ-03 =====

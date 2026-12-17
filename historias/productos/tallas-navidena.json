@@ -1,0 +1,160 @@
+{
+  "slug": "tallas-navidena",
+  "transicion": {
+    "tipo": "fade",
+    "dur": 0.034
+  },
+  "clips": [
+    {
+      "video": "../entrada/tallas-1412.mov",
+      "inicio": 7.6,
+      "dur": 3.0,
+      "fx": "gblur=sigma=24,eq=brightness=-0.2",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    },
+    {
+      "video": "../entrada/tallas-1411.mov",
+      "inicio": 1.0,
+      "dur": 2.6,
+      "fx": "crop=iw*0.88:ih*0.88:iw*0.06:0,scale=1080:1920,scale=1188:2112,crop=1080:1920:x='54-8*t':y='96-14*t'",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.65,
+      "crop": "iw:ih:0:0,transpose=2",
+      "trans": {
+        "tipo": "fade",
+        "dur": 0.6
+      }
+    },
+    {
+      "video": "../entrada/tallas-1411.mov",
+      "inicio": 3.3,
+      "dur": 2.6,
+      "fx": "crop=iw*0.88:ih*0.88:iw*0.06:0,scale=1080:1920,scale=1260:2240,rotate=0.04:ow=1080:oh=1920",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.65,
+      "crop": "iw:ih:0:0,transpose=2",
+      "trans": {
+        "tipo": "fade",
+        "dur": 0.35
+      }
+    },
+    {
+      "video": "../entrada/tallas-esfera1.mp4",
+      "inicio": 0,
+      "dur": 1.4
+    },
+    {
+      "video": "../entrada/tallas-1412.mov",
+      "inicio": 2.4,
+      "dur": 2.9,
+      "fx": "scale=1240:2204,crop=1080:1920:x='40+22*t':y='150-18*t'",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.8
+    },
+    {
+      "video": "../entrada/tallas-1412.mov",
+      "inicio": 7.6,
+      "dur": 2.9,
+      "fx": "scale=1188:2112,crop=1080:1920:x='54-8*t':y='96-14*t'",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.8,
+      "trans": {
+        "tipo": "fade",
+        "dur": 0.35
+      }
+    },
+    {
+      "video": "../entrada/tallas-esfera2.mp4",
+      "inicio": 0,
+      "dur": 1.4
+    },
+    {
+      "video": "../entrada/tallas-1413.mov",
+      "inicio": 0.5,
+      "dur": 2.9,
+      "fx": "scale=1188:2112,crop=1080:1920:x='54-8*t':y='96-14*t'",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.8
+    },
+    {
+      "video": "../entrada/tallas-1413.mov",
+      "inicio": 6.2,
+      "dur": 2.9,
+      "fx": "scale=1240:2204,crop=1080:1920:x='40+22*t':y='150-18*t'",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.8,
+      "trans": {
+        "tipo": "fade",
+        "dur": 0.35
+      }
+    },
+    {
+      "video": "../entrada/tallas-esfera3.mp4",
+      "inicio": 0,
+      "dur": 1.4
+    },
+    {
+      "video": "../entrada/tallas-1414.mov",
+      "inicio": 0.6,
+      "dur": 5.6,
+      "fx": "scale=1188:2112,crop=1080:1920:x='54-8*t':y='96-14*t'",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.75
+    }
+  ],
+  "segmentos": [],
+  "nieve": {
+    "desde": 0,
+    "n": 30
+  },
+  "guirnalda15": {
+    "desde": 0.0
+  },
+  "invita15": {
+    "desde": 0.2,
+    "hasta": 2.6999999999999997,
+    "marca": "ROPA NEW.Z",
+    "titulo": "Un adelanto",
+    "sub": "de lo que encontrarás en nuestro puesto",
+    "lugar": "Navideña de Cerro Navia",
+    "tallas": "XS · S · M · XL"
+  },
+  "tallas15": {
+    "items": [
+      "XS",
+      "S",
+      "M",
+      "XL"
+    ],
+    "cambios": [
+      2.4,
+      9.422,
+      16.204,
+      22.986
+    ],
+    "desde": 2.8,
+    "pre": "Talla",
+    "sub": "MUJER"
+  },
+  "fin15": {
+    "desde": 24.75,
+    "texto": "Te esperamos esta Navidad",
+    "sub": "NAVIDEÑA DE CERRO NAVIA · FELICES FIESTAS"
+  }
+}

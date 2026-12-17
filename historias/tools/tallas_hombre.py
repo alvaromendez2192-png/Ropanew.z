@@ -37,12 +37,12 @@ PAN = "scale=1240:2204,crop=1080:1920:x='40+22*{T}':y='150-18*{T}'"
 TILT = "scale=1260:2240,rotate=-0.04:ow=1080:oh=1920"
 NADA = "null"
 intro = dict(video=V(1416), inicio=1.0, dur=3.0, fx="gblur=sigma=24,eq=brightness=-0.2", **H)
-grupos = [
-  ("S",  [clip(1416, 1.5, 3.2, PUSH, vel=0.8, trans={"tipo": "fade", "dur": 0.6}), clip(1416, 8.5, 3.0, PAN, vel=0.8, trans=F)]),
-  ("M",  [clip(1418, 0.3, 3.0, PAN, vel=0.8), clip(1418, 7.0, 3.0, TILT, vel=0.8, trans=F)]),
-  ("L",  [clip(1420, 0.3, 2.8, PUSH, vel=0.8), clip(1420, 5.3, 3.4, PAN, vel=0.8, trans=F)]),
-  # XL viene horizontal (dos shorts lado a lado): paneo de un short al otro
-  ("XL", [clip(1421, 0.3, 5.6, NADA, vel=0.7, cropT="608:1080:'max(0,min(1312,60+215*{T}))':0")]),
+grupos = [  # cada talla es una sola toma continua y a cuadro completo (todas las prendas del video son de esa talla)
+  ("S",  [clip(1416, 1.0, 7.4, NADA, trans={"tipo": "fade", "dur": 0.6})]),
+  ("M",  [clip(1418, 0.3, 7.2, NADA)]),
+  ("L",  [clip(1420, 0.3, 7.6, NADA)]),
+  # XL viene horizontal (dos shorts lado a lado): paneo continuo de un short al otro
+  ("XL", [clip(1421, 0.3, 5.0, NADA, cropT="608:1080:'max(0,min(1312,80+250*{T}))':0")]),
 ]
 clips = [intro]; tallas = []
 for gi, (nom, cs) in enumerate(grupos):

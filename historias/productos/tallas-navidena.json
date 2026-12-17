@@ -133,14 +133,14 @@
     "titulo": "Un adelanto",
     "sub": "de lo que encontrarás en nuestro puesto",
     "lugar": "Navideña de Cerro Navia",
-    "tallas": "XS · S · M · XL"
+    "tallas": "XS · S · M · L"
   },
   "tallas15": {
     "items": [
       "XS",
       "S",
       "M",
-      "XL"
+      "L"
     ],
     "cambios": [
       2.4,

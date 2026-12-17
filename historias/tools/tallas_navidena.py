@@ -43,7 +43,7 @@ grupos = [
           clip(1411, 3.3, 2.6, SINPIES + "," + TILT, vel=0.65, crop=ROT, trans=F)]),
   ("S",  [clip(1412, 2.4, 2.9, PAN, vel=0.8), clip(1412, 7.6, 2.9, PUSH, vel=0.8, trans=F)]),
   ("M",  [clip(1413, 0.5, 2.9, PUSH, vel=0.8), clip(1413, 6.2, 2.9, PAN, vel=0.8, trans=F)]),
-  ("XL", [clip(1414, 0.6, 5.6, PUSH, vel=0.75)]),
+  ("L", [clip(1414, 0.6, 5.6, PUSH, vel=0.75)]),
 ]
 clips = [intro]; tallas = []
 for gi, (nom, cs) in enumerate(grupos):
@@ -59,7 +59,7 @@ D = {"slug": "tallas-navidena", "transicion": tr, "clips": clips, "segmentos": [
   "nieve": {"desde": 0, "n": 30}, 
   "guirnalda15": {"desde": 0.0},
   "invita15": {"desde": 0.2, "hasta": ini[1] + 0.3, "marca": "ROPA NEW.Z", "titulo": "Un adelanto", "sub": "de lo que encontrarás en nuestro puesto",
-               "lugar": "Navideña de Cerro Navia", "tallas": "XS · S · M · XL"},
+               "lugar": "Navideña de Cerro Navia", "tallas": "XS · S · M · L"},
   "tallas15": {"items": [n for n, _ in tallas], "cambios": [ini[k] + (0 if k == 1 else TD * 0.6) for _, k in tallas],
                "desde": ini[1] + 0.4, "pre": "Talla", "sub": "MUJER"},
   "fin15": {"desde": round(TOTAL - 3.0, 2), "texto": "Te esperamos esta Navidad", "sub": "NAVIDEÑA DE CERRO NAVIA · FELICES FIESTAS"}}

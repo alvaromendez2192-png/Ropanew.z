@@ -1687,6 +1687,28 @@
   .fin13 { left: 0; right: 0; top: 1440px; text-align: center; z-index: 45; opacity: 0; text-shadow: 0 4px 20px rgba(0,0,0,.7); }
   .fin13 b { display: block; font: italic 700 60px 'Playfair Display'; color: #fff; }
   .fin13 span { font: 600 22px 'Poppins'; letter-spacing: 7px; color: #ffd23f; }
+  /* ===== Mapa del tesoro XS (14) ===== */
+  .mapa14 { left: 90px; top: 330px; width: 900px; height: 1080px; z-index: 46; border-radius: 14px;
+    background: radial-gradient(ellipse at 50% 45%, #f6e7c1 0%, #efd9a6 55%, #d9b97a 85%, #a9813f 100%);
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 0 60px rgba(120,70,20,.55); color: #4a2a10; }
+  .mapa14 .mk { position: absolute; top: 46px; left: 0; right: 0; text-align: center; font: 800 22px 'Poppins'; letter-spacing: 9px; color: #8a5a22; }
+  .mapa14 h1 { position: absolute; top: 86px; left: 0; right: 0; text-align: center; font: italic 900 92px 'Playfair Display'; line-height: 1; color: #4a2a10; }
+  .mapa14 .sb { position: absolute; top: 200px; left: 0; right: 0; text-align: center; font: 700 40px 'Caveat'; color: #7a4a1a; }
+  .mapa14 svg.ruta { position: absolute; left: 0; top: 0; }
+  .mapa14 .xs { position: absolute; left: 0; right: 0; top: 650px; text-align: center; font: 400 230px 'Permanent Marker'; line-height: 1; color: #c4161c; }
+  .mapa14 .xs b { font-weight: 400; display: inline-block; }
+  .mapa14 .pie { position: absolute; left: 0; right: 0; top: 905px; text-align: center; font: 800 40px 'Poppins'; letter-spacing: 12px; color: #4a2a10; }
+  .marca14 { z-index: 45; }
+  .marca14 .x { position: absolute; left: -60px; top: -60px; }
+  .marca14 .et { position: absolute; top: -30px; white-space: nowrap; padding: 10px 22px 10px 16px; border-radius: 12px; background: #f3e2b8; color: #4a2a10;
+    font: 700 28px 'Poppins'; box-shadow: 0 8px 22px rgba(0,0,0,.4); border: 2px dashed #a9813f; }
+  .marca14 .et b { font: 400 34px 'Permanent Marker'; color: #c4161c; margin-right: 10px; }
+  .brujula14 { right: 40px; top: 205px; width: 130px; height: 130px; z-index: 45; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
+  .fin14 { left: 90px; right: 90px; top: 1590px; z-index: 46; text-align: center; padding: 16px 20px 14px; border-radius: 14px; opacity: 0;
+    background: radial-gradient(ellipse, #f6e7c1, #e6c88d 80%, #b98f4c); box-shadow: 0 18px 50px rgba(0,0,0,.5), inset 0 0 30px rgba(120,70,20,.45); color: #4a2a10; }
+  .fin14 b { display: block; font: italic 900 44px 'Playfair Display'; line-height: 1.1; }
+  .fin14 span { display: block; margin-top: 8px; font: 800 24px 'Poppins'; letter-spacing: 6px; color: #8a5a22; }
+  .fin14 span i { font: 400 30px 'Permanent Marker'; color: #c4161c; font-style: normal; }
 </style>
 </head>
 <body>
@@ -3100,6 +3122,60 @@
   }
   if (D.fin13) {
     const F = D.fin13, e = el('abs fin13', `<b>${F.texto}</b><span>${F.sub}</span>`);
+    anim(e, `subir .7s ease-out ${s(F.desde)} both`);
+  }
+
+  // ===== Mapa del tesoro XS (14): la X marca el lugar =====
+  const XBRUSH = (id) => `<svg class="x" width="120" height="120" viewBox="0 0 120 120"><g fill="none" stroke="#c4161c" stroke-width="17" stroke-linecap="round">
+    <path class="${id}a" d="M18 20 Q 60 58 102 100" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <path class="${id}b" d="M102 18 Q 62 62 20 102" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g></svg>`;
+  if (D.mapa14) {
+    const M = D.mapa14;
+    const arbol = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 -40 L 26 6 L 12 6 L 34 40 L -34 40 L -12 6 L -26 6Z" fill="#3d6b35" stroke="#24401f" stroke-width="3"/><rect x="-6" y="40" width="12" height="14" fill="#6b4420"/></g>`;
+    const w = el('abs mapa14', `<div class="mk">${M.marca}</div><h1>${M.titulo}</h1><div class="sb">${M.sub}</div>
+      <svg class="ruta" width="900" height="1080" viewBox="0 0 900 1080">
+        ${arbol(120, 330)}${arbol(770, 360)}${arbol(690, 560)}${arbol(160, 560)}
+        <text x="120" y="420" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="30" fill="#6b4420">entrada</text>
+        <path class="ruta14" d="M120 440 C 180 520, 330 420, 420 500 S 520 640, 450 700" fill="none" stroke="#7a4a1a" stroke-width="7" stroke-dasharray="4 18" stroke-linecap="round"/>
+        <g transform="translate(790 900) scale(.8)" opacity=".7"><circle r="44" fill="none" stroke="#7a4a1a" stroke-width="3"/><path d="M0 -50 L 10 0 L 0 50 L -10 0Z" fill="#7a4a1a"/><text y="-56" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="20" fill="#7a4a1a">N</text></g>
+      </svg>
+      <div class="xs"><b class="xx">X</b><b class="ss">S</b></div><div class="pie">${M.pie}</div>`);
+    const ruta = w.querySelector('.ruta14'), xx = w.querySelector('.xx'), ss = w.querySelector('.ss'), pie = w.querySelector('.pie');
+    const L = ruta.getTotalLength();
+    ruletas.push(t => {
+      const ent = eo10(cl10((t - M.desde) / .5)), sal = cl10((t - M.hasta) / .45);
+      w.style.opacity = ent * (1 - sal);
+      w.style.transform = `translateY(${(1 - ent) * 120 + sal * -200}px) rotate(${-2 + 2 * ent + sal * -12}deg) scale(${1 - sal * .25})`;
+      const pr = cl10((t - M.desde - .35) / .7);
+      ruta.style.strokeDasharray = `4 18`; ruta.style.clipPath = `inset(0 ${100 - pr * 100}% 0 0)`;
+      const px = eo10(cl10((t - M.desde - 1.0) / .25)); xx.style.opacity = px; xx.style.transform = `scale(${2.2 - 1.2 * px}) rotate(${-8 * (1 - px)}deg)`;
+      const ps = eo10(cl10((t - M.desde - 1.45) / .3)); ss.style.opacity = ps; ss.style.transform = `translateX(${(1 - ps) * 80}px) scale(${1.4 - .4 * ps})`;
+      const pp = eo10(cl10((t - M.desde - 1.7) / .35)); pie.style.opacity = pp; pie.style.letterSpacing = (24 - 12 * pp) + 'px';
+    });
+  }
+  (D.marcas14 || []).forEach((m, k) => {
+    const w = el('abs marca14', XBRUSH('xm' + k) + `<div class="et"><b>XS</b>${m.txt}</div>`);
+    Object.assign(w.style, { left: m.x + 'px', top: m.y + 'px' });
+    const a = w.querySelector('.xm' + k + 'a'), b = w.querySelector('.xm' + k + 'b'), et = w.querySelector('.et');
+    if (m.lado === 'izq') et.style.right = '80px'; else et.style.left = '80px';
+    ruletas.push(t => {
+      const d = t - m.t, fin = 1 - cl10((t - m.hasta + .3) / .3);
+      w.style.opacity = d < 0 ? 0 : fin;
+      a.style.strokeDashoffset = 1 - eo10(cl10(d / .18)); b.style.strokeDashoffset = 1 - eo10(cl10((d - .2) / .18));
+      const pe = eo10(cl10((d - .4) / .4)); et.style.opacity = pe;
+      et.style.transform = `translateX(${(m.lado === 'izq' ? 1 : -1) * (1 - pe) * 40}px) rotate(${m.lado === 'izq' ? 2 : -2}deg)`;
+    });
+  });
+  if (D.brujula14) {
+    const b = el('abs brujula14', `<svg viewBox="-70 -70 140 140" width="130" height="130"><circle r="62" fill="#f3e2b8" stroke="#a9813f" stroke-width="5"/>
+      <circle r="50" fill="none" stroke="#a9813f" stroke-width="2" stroke-dasharray="3 6"/>
+      <g class="ag"><path d="M0 -52 L 11 0 L 0 52 L -11 0Z" fill="#7a4a1a"/><path d="M0 -52 L 11 0 L -11 0Z" fill="#c4161c"/></g>
+      <text y="-30" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="14" fill="#4a2a10" dy="-6">N</text><circle r="6" fill="#4a2a10"/></svg>`);
+    const ag = b.querySelector('.ag');
+    ruletas.push(t => { b.style.opacity = cl10((t - D.brujula14.desde) / .4); ag.setAttribute('transform', `rotate(${Math.sin(t * 1.7) * 28 + Math.sin(t * 4.1) * 6})`); });
+  }
+  if (D.fin14) {
+    const F = D.fin14, e = el('abs fin14', `<b>${F.texto}</b><span>${F.sub}</span>`);
     anim(e, `subir .7s ease-out ${s(F.desde)} both`);
   }
 

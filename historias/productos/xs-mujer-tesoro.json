@@ -1,0 +1,115 @@
+{
+  "slug": "xs-mujer-tesoro",
+  "transicion": {
+    "tipo": "fade",
+    "dur": 0.4
+  },
+  "clips": [
+    {
+      "video": "../entrada/xs-1411.mov",
+      "inicio": 1.0,
+      "dur": 2.6,
+      "fx": "crop=iw*0.88:ih*0.88:iw*0.06:0,scale=1080:1920,gblur=sigma=26,eq=brightness=-0.15",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "crop": "iw:ih:0:0,transpose=2"
+    },
+    {
+      "video": "../entrada/xs-1411.mov",
+      "inicio": 1.0,
+      "dur": 2.8,
+      "velocidad": 0.6,
+      "fx": "crop=iw*0.88:ih*0.88:iw*0.06:0,scale=1080:1920",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "crop": "iw:ih:0:0,transpose=2"
+    },
+    {
+      "video": "../entrada/xs-1411.mov",
+      "inicio": 2.8,
+      "dur": 3.0,
+      "velocidad": 0.6,
+      "fx": "crop=iw*0.88:ih*0.88:iw*0.06:0,scale=1080:1920,scale=1260:2240,rotate=0.04:ow=1080:oh=1920",
+      "trans": {
+        "tipo": "circleopen",
+        "dur": 0.5
+      },
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "crop": "iw:ih:0:0,transpose=2"
+    },
+    {
+      "video": "../entrada/xs-1411.mov",
+      "inicio": 4.6,
+      "dur": 3.8,
+      "velocidad": 0.5,
+      "fx": "crop=iw*0.88:ih*0.88:iw*0.06:0,scale=1080:1920,scale=1188:2112,crop=1080:1920:x=54:y='40+30*t'",
+      "trans": {
+        "tipo": "circleopen",
+        "dur": 0.5
+      },
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "crop": "iw:ih:0:0,transpose=2"
+    }
+  ],
+  "segmentos": [],
+  "nieve": {
+    "desde": 0,
+    "n": 22
+  },
+  "mapa14": {
+    "desde": 0.1,
+    "hasta": 2.2,
+    "marca": "ROPA NEW.Z",
+    "titulo": "Mapa del tesoro",
+    "sub": "Navideña de Cerro Navia",
+    "pie": "TALLA · MUJER"
+  },
+  "brujula14": {
+    "desde": 2.4
+  },
+  "marcas14": [
+    {
+      "t": 2.9,
+      "hasta": 4.8,
+      "x": 840,
+      "y": 470,
+      "txt": "Falda denim gris",
+      "lado": "izq"
+    },
+    {
+      "t": 3.5,
+      "hasta": 4.8,
+      "x": 860,
+      "y": 1220,
+      "txt": "Falda globo café",
+      "lado": "izq"
+    },
+    {
+      "t": 5.1,
+      "hasta": 7.3,
+      "x": 860,
+      "y": 430,
+      "txt": "Minifalda pana azul",
+      "lado": "izq"
+    },
+    {
+      "t": 7.6,
+      "hasta": 12,
+      "x": 840,
+      "y": 1400,
+      "txt": "Short sastrero gris",
+      "lado": "izq"
+    }
+  ],
+  "fin14": {
+    "desde": 8.4,
+    "texto": "El tesoro está en la Navideña",
+    "sub": "<i>XS</i> · MUJER · CERRO NAVIA"
+  }
+}

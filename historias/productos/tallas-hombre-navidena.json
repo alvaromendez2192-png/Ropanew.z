@@ -1,0 +1,157 @@
+{
+  "slug": "tallas-hombre-navidena",
+  "transicion": {
+    "tipo": "fade",
+    "dur": 0.034
+  },
+  "clips": [
+    {
+      "video": "../entrada/hombre-1416.mov",
+      "inicio": 1.0,
+      "dur": 3.0,
+      "fx": "gblur=sigma=24,eq=brightness=-0.2",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable"
+    },
+    {
+      "video": "../entrada/hombre-1416.mov",
+      "inicio": 1.5,
+      "dur": 3.2,
+      "fx": "scale=1188:2112,crop=1080:1920:x='54-8*t':y='96-14*t'",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.8,
+      "trans": {
+        "tipo": "fade",
+        "dur": 0.6
+      }
+    },
+    {
+      "video": "../entrada/hombre-1416.mov",
+      "inicio": 8.5,
+      "dur": 3.0,
+      "fx": "scale=1240:2204,crop=1080:1920:x='40+22*t':y='150-18*t'",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.8,
+      "trans": {
+        "tipo": "fade",
+        "dur": 0.35
+      }
+    },
+    {
+      "video": "../entrada/hombre-papel1.mp4",
+      "inicio": 0,
+      "dur": 1.6
+    },
+    {
+      "video": "../entrada/hombre-1418.mov",
+      "inicio": 0.3,
+      "dur": 3.0,
+      "fx": "scale=1240:2204,crop=1080:1920:x='40+22*t':y='150-18*t'",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.8
+    },
+    {
+      "video": "../entrada/hombre-1418.mov",
+      "inicio": 7.0,
+      "dur": 3.0,
+      "fx": "scale=1260:2240,rotate=-0.04:ow=1080:oh=1920",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.8,
+      "trans": {
+        "tipo": "fade",
+        "dur": 0.35
+      }
+    },
+    {
+      "video": "../entrada/hombre-papel2.mp4",
+      "inicio": 0,
+      "dur": 1.6
+    },
+    {
+      "video": "../entrada/hombre-1420.mov",
+      "inicio": 0.3,
+      "dur": 2.8,
+      "fx": "scale=1188:2112,crop=1080:1920:x='54-8*t':y='96-14*t'",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.8
+    },
+    {
+      "video": "../entrada/hombre-1420.mov",
+      "inicio": 5.3,
+      "dur": 3.4,
+      "fx": "scale=1240:2204,crop=1080:1920:x='40+22*t':y='150-18*t'",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.8,
+      "trans": {
+        "tipo": "fade",
+        "dur": 0.35
+      }
+    },
+    {
+      "video": "../entrada/hombre-papel3.mp4",
+      "inicio": 0,
+      "dur": 1.6
+    },
+    {
+      "video": "../entrada/hombre-1421.mov",
+      "inicio": 0.3,
+      "dur": 5.6,
+      "fx": "null",
+      "hdr": true,
+      "npl": 100,
+      "tonemap": "hable",
+      "velocidad": 0.7,
+      "crop": "608:1080:'max(0,min(1312,60+215*t))':0"
+    }
+  ],
+  "segmentos": [],
+  "nieve": {
+    "desde": 0,
+    "n": 32
+  },
+  "luces": {
+    "desde": 0
+  },
+  "kraft16": {
+    "desde": 0.15,
+    "hasta": 2.6999999999999997,
+    "para": "Para él",
+    "titulo": "Un adelanto",
+    "sub": "de lo que encontrarás en nuestro puesto",
+    "lugar": "NAVIDEÑA DE CERRO NAVIA",
+    "tallas": "HOMBRE · S · M · L · XL"
+  },
+  "etq16": {
+    "items": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "cambios": [
+      2.4,
+      9.142,
+      16.323999999999998,
+      23.706
+    ],
+    "desde": 2.6999999999999997
+  },
+  "fin16": {
+    "desde": 26.95,
+    "texto": "Te esperamos esta Navidad",
+    "sub": "NAVIDEÑA DE CERRO NAVIA · FELICES FIESTAS"
+  }
+}
